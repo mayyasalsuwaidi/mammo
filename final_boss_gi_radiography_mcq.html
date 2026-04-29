@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Final Boss GI Radiography MCQ Exam</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    margin: 0;
+    padding: 20px;
+    color: #222;
+  }
+  .container {
+    max-width: 950px;
+    margin: auto;
+  }
+  h1 {
+    text-align: center;
+    color: #1b2a57;
+  }
+  .subtitle {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #555;
+  }
+  .score-box {
+    position: sticky;
+    top: 0;
+    background: #1b2a57;
+    color: white;
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 18px;
+    z-index: 10;
+  }
+  .question-card {
+    background: white;
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+  .question {
+    font-weight: bold;
+    font-size: 17px;
+    margin-bottom: 12px;
+  }
+  button.option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 12px;
+    margin: 8px 0;
+    border: 2px solid #d9dce8;
+    border-radius: 10px;
+    background: #fafafa;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.2s;
+  }
+  button.option:hover {
+    background: #eef2ff;
+  }
+  button.correct {
+    background: #d4edda !important;
+    border-color: #2e8b57 !important;
+    color: #155724;
+    font-weight: bold;
+  }
+  button.wrong {
+    background: #f8d7da !important;
+    border-color: #c0392b !important;
+    color: #721c24;
+    font-weight: bold;
+  }
+  .feedback {
+    margin-top: 10px;
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 8px;
+    display: none;
+  }
+  .feedback.correct-feedback {
+    display: block;
+    background: #d4edda;
+    color: #155724;
+  }
+  .feedback.wrong-feedback {
+    display: block;
+    background: #f8d7da;
+    color: #721c24;
+  }
+  .controls {
+    text-align: center;
+    margin: 25px 0;
+  }
+  .reset {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    background: #1b2a57;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>💀 Final Boss GI Radiography MCQ Exam</h1>
+  <p class="subtitle">Click an answer. Correct and wrong answers appear immediately.</p>
+  <div class="score-box">
+    Score: <span id="score">0</span> / <span id="answered">0</span> answered
+  </div>
+  <div id="quiz"></div>
+  <div class="controls">
+    <button class="reset" onclick="location.reload()">Restart Exam</button>
+  </div>
+</div>
+
+<script>
+const questions = [{"question": "In RAO esophagram, the degree of rotation is MOST critical to:", "options": ["Reduce magnification", "Avoid overlap with vertebrae", "Position esophagus between heart and spine", "Improve gastric filling"], "answer": 2}, {"question": "In AP esophagus, incorrect rotation will MOST likely cause:", "options": ["Increased radiation", "Esophageal distortion and asymmetry", "Faster contrast flow", "Better visualization"], "answer": 1}, {"question": "The MOST sensitive phase to detect esophageal motility disorders is:", "options": ["After stomach filling", "First few swallows under fluoroscopy", "Post-evacuation", "Delayed imaging"], "answer": 1}, {"question": "In double-contrast UGI, inadequate gas results in:", "options": ["Faster transit", "Poor distension and loss of mucosal detail", "Reduced radiation", "Increased peristalsis"], "answer": 1}, {"question": "Which position BEST demonstrates the fundus filled with barium?", "options": ["RAO", "PA", "AP", "Upright"], "answer": 2}, {"question": "In upright UGI imaging, the fundus will MOST likely:", "options": ["Fill with barium", "Collapse", "Contain gas", "Not be visible"], "answer": 2}, {"question": "The MOST accurate statement about stomach orientation is:", "options": ["Same in all patients", "Depends on body habitus", "Only affected by contrast", "Independent of posture"], "answer": 1}, {"question": "Which factor MOST affects peristalsis during imaging?", "options": ["CR angle", "Body habitus, medication, and respiration", "Contrast density", "IR size"], "answer": 1}, {"question": "Continuous barium flow without interruption during BE will MOST likely:", "options": ["Improve coating", "Increase cramping and urge to defecate", "Reduce exam time safely", "Reduce radiation"], "answer": 1}, {"question": "The PRIMARY purpose of stopping barium flow periodically is:", "options": ["Improve contrast density", "Reduce patient discomfort and cramping", "Increase radiation", "Speed up exam"], "answer": 1}, {"question": "In BE, failure to deflate retention balloon before removal will:", "options": ["Improve retention", "Cause injury to rectal wall", "Reduce contrast flow", "Increase comfort"], "answer": 1}, {"question": "The MOST critical step before inserting enema tip is:", "options": ["Increase bag height", "Remove air from tubing", "Inflate balloon", "Start fluoroscopy"], "answer": 1}, {"question": "In BE insertion, resistance is felt. The BEST action is:", "options": ["Push harder", "Stop and ask patient to assist/relax", "Change contrast", "Increase flow"], "answer": 1}, {"question": "Incorrect insertion direction (posterior instead of anterior first) may:", "options": ["Improve insertion", "Cause trauma to rectal wall", "Increase contrast flow", "Reduce discomfort"], "answer": 1}, {"question": "The MAXIMUM safe insertion depth for enema tip is approximately:", "options": ["2 cm", "5 cm", "10 cm", "15 cm"], "answer": 2}, {"question": "Sims’ position is used because it:", "options": ["Reduces radiation", "Relaxes abdominal muscles and anal sphincter", "Improves contrast density", "Prevents peristalsis"], "answer": 1}, {"question": "The MOST important factor for successful BE examination is:", "options": ["High contrast density", "Patient cooperation", "Large IR size", "Short exam time"], "answer": 1}, {"question": "High-density barium is MOST useful in:", "options": ["Single contrast", "Double contrast", "Oral studies only", "Small bowel"], "answer": 1}, {"question": "The MAIN disadvantage of using warm barium (> body temp) is:", "options": ["Slower flow", "Increased retention", "Risk of injury and discomfort", "Reduced contrast"], "answer": 2}, {"question": "In BE, bag height above 24 inches will MOST likely:", "options": ["Improve coating", "Reduce pressure", "Increase risk of excessive pressure and injury", "Slow contrast flow"], "answer": 2}, {"question": "The PRIMARY role of filter in enema bag is:", "options": ["Reduce radiation", "Prevent passage of unmixed barium lumps", "Increase flow", "Improve coating"], "answer": 1}, {"question": "In small bowel follow-through, supine position helps:", "options": ["Increase compression", "Improve duodenum and jejunum visualization", "Reduce contrast flow", "Increase radiation"], "answer": 1}, {"question": "Prone position in small bowel study is used to:", "options": ["Reduce motion", "Compress abdomen and improve image quality", "Increase peristalsis", "Reduce contrast"], "answer": 1}, {"question": "The MOST critical indicator that small bowel study is complete:", "options": ["Barium in stomach", "Barium in jejunum", "Barium reaches cecum", "Gas in colon"], "answer": 2}, {"question": "Failure to include time markers in small bowel series will:", "options": ["Improve clarity", "Prevent assessment of transit time", "Reduce radiation", "Improve speed"], "answer": 1}, {"question": "In UGI, failure to observe esophagus first leads to:", "options": ["Poor gastric filling", "Missed esophageal abnormalities", "Increased radiation", "Reduced contrast"], "answer": 1}, {"question": "The MOST important reason to explain contrast taste to patient is:", "options": ["Reduce radiation", "Improve cooperation and reduce anxiety", "Improve coating", "Increase flow"], "answer": 1}, {"question": "During fluoroscopy, the room is darkened primarily to:", "options": ["Reduce radiation", "Improve image visibility", "Increase contrast", "Reduce motion"], "answer": 1}, {"question": "The MOST likely cause of false “mass-like” appearance in colon is:", "options": ["Air", "Retained fecal matter", "Contrast bubbles", "Peristalsis"], "answer": 1}, {"question": "In GI imaging, the MOST critical combination for success is:", "options": ["High dose + fast imaging", "Contrast only", "Proper prep + positioning + communication", "Equipment only"], "answer": 2}];
+
+let score = 0;
+let answered = 0;
+
+function loadQuiz() {
+  const quiz = document.getElementById("quiz");
+
+  questions.forEach((q, index) => {
+    const card = document.createElement("div");
+    card.className = "question-card";
+
+    const questionText = document.createElement("div");
+    questionText.className = "question";
+    questionText.innerHTML = `${index + 1}. ${q.question}`;
+    card.appendChild(questionText);
+
+    const feedback = document.createElement("div");
+    feedback.className = "feedback";
+
+    q.options.forEach((option, optIndex) => {
+      const btn = document.createElement("button");
+      btn.className = "option";
+      btn.innerHTML = `${String.fromCharCode(65 + optIndex)}. ${option}`;
+      btn.onclick = () => checkAnswer(btn, card, feedback, optIndex, q.answer);
+      card.appendChild(btn);
+    });
+
+    card.appendChild(feedback);
+    quiz.appendChild(card);
+  });
+}
+
+function checkAnswer(button, card, feedback, selected, correct) {
+  const buttons = card.querySelectorAll("button.option");
+
+  if (card.dataset.answered === "true") return;
+  card.dataset.answered = "true";
+  answered++;
+
+  buttons.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === correct) btn.classList.add("correct");
+  });
+
+  if (selected === correct) {
+    score++;
+    feedback.className = "feedback correct-feedback";
+    feedback.innerHTML = "✅ Correct!";
+  } else {
+    button.classList.add("wrong");
+    feedback.className = "feedback wrong-feedback";
+    feedback.innerHTML = `❌ Wrong. Correct answer: ${String.fromCharCode(65 + correct)}. ${questions[Number(card.querySelector('.question').innerText.split('.')[0])-1].options[correct]}`;
+  }
+
+  document.getElementById("score").textContent = score;
+  document.getElementById("answered").textContent = answered;
+}
+
+loadQuiz();
+</script>
+</body>
+</html>
